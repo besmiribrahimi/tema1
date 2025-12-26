@@ -1,0 +1,244 @@
+/* Stil i përgjithshëm: temë blu & e bardhë (premium) */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Merriweather:wght@700&display=swap');
+:root{--blu-kryesor:#0b63b7;--blu-e-errt:#063a73;--bardh:#ffffff;--hije:#e9f2fb;--tekst:#102131;--accent:#0f4fb0}
+html,body{height:100%}
+body.bi{font-family:Inter, Arial, Helvetica, sans-serif;margin:0;color:var(--tekst);background:linear-gradient(180deg,var(--hije),#fff);-webkit-font-smoothing:antialiased}
+
+/* Krye dhe menyja */
+.krye{background:linear-gradient(90deg,var(--blu-kryesor),var(--blu-e-errt));color:var(--bardh);padding:18px 28px;display:flex;align-items:center;justify-content:space-between;gap:18px;box-shadow:0 6px 18px rgba(6,58,115,0.12);position:sticky;top:0;z-index:60;transition:backdrop-filter .28s,transform .18s,box-shadow .18s}
+.krye.scrolled{box-shadow:0 10px 30px rgba(6,58,115,0.16);transform:translateY(0)}
+.identitet{display:flex;align-items:center;gap:14px}
+.inicialet{background:var(--bardh);color:var(--blu-kryesor);font-weight:800;padding:10px 12px;border-radius:8px;font-size:1rem;letter-spacing:0.06em}
+.krye h1{margin:0;font-size:1.15rem;font-weight:700}
+.krye .nenshkronje{font-size:0.85rem;opacity:0.95}
+.meny ul{list-style:none;margin:0;padding:0;display:flex;gap:12px}
+/* Navbar unique hover + active */
+.meny a{color:var(--bardh);text-decoration:none;padding:10px 14px;border-radius:10px;display:inline-block;font-weight:600;position:relative;overflow:visible}
+.meny a::after{content:"";position:absolute;left:50%;transform:translateX(-50%);bottom:-6px;width:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--blu-e-errt));border-radius:3px;transition:width .32s cubic-bezier(.2,.9,.2,1)}
+.meny a:hover{background:rgba(255,255,255,0.06);transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,0.08)}
+.meny a:hover::after{width:60%}
+.meny a:focus{outline:2px solid rgba(255,255,255,0.12);outline-offset:4px}
+.meny a.aktual{background:rgba(255,255,255,0.12);box-shadow:inset 0 -3px 0 rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.06)}
+.meny a.aktual::after{width:70%;background:linear-gradient(90deg,#fff,rgba(255,255,255,0.85));height:4px;bottom:-7px}
+
+/* Menu toggle (mobile) */
+.menu-toggle{display:none;align-items:center;justify-content:center;background:transparent;border:1px solid rgba(255,255,255,0.07);color:var(--bardh);padding:8px 10px;border-radius:8px;font-size:1.1rem;cursor:pointer}
+.menu-toggle:focus{outline:2px solid rgba(255,255,255,0.12);outline-offset:4px}
+
+/* Mobile behaviour: hide menu by default, show toggle */
+@media(max-width:900px){
+  .menu-toggle{display:flex}
+  .meny{display:none;width:100%}
+  .meny.open{display:block}
+  .meny ul{flex-direction:column;background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));padding:12px;border-radius:10px;margin-top:8px}
+  .meny a{display:block;padding:10px 12px}
+}
+
+/* When mobile menu is open, prevent body scroll */
+.menu-open{overflow:hidden}
+
+/* Hero (seksioni kryesor që duket premium) */
+.heroi{background:linear-gradient(180deg, rgba(15,79,176,0.06), rgba(11,99,183,0.03));border-radius:12px;padding:30px;display:flex;align-items:center;gap:24px;margin-bottom:22px}
+.heroi .tekst{flex:1}
+.heroi h1{font-family:Merriweather, serif;font-size:2.1rem;margin:0;color:var(--blu-e-errt)}
+.heroi p{margin:10px 0 18px 0;font-size:1.05rem;color:#25455f}
+.heroi .ctat{display:flex;gap:10px}
+.buton-ble{background:var(--blu-kryesor);color:var(--bardh);padding:10px 14px;border-radius:10px;text-decoration:none;display:inline-block;font-weight:700}
+.buton-ble:hover{background:var(--blu-e-errt);box-shadow:0 8px 24px rgba(11,99,183,0.12)}
+.buton-ghost{background:transparent;color:var(--blu-e-errt);padding:10px 14px;border-radius:10px;border:1px solid rgba(11,99,183,0.12)}
+
+/* Statistika e shpejtë */
+.statistika{display:flex;gap:14px;margin-top:6px}
+.stat-box{background:var(--bardh);padding:12px 16px;border-radius:8px;box-shadow:0 4px 12px rgba(11,99,183,0.06);text-align:center}
+.stat-box strong{display:block;font-size:1.25rem;color:var(--blu-e-errt)}
+.stat-box span{font-size:0.85rem;color:#546b79}
+
+/* Përmbajtja */
+.pjesa{max-width:1200px;margin:18px auto;padding:0 18px}
+.prezanton h2{margin:0 0 8px 0;color:var(--blu-e-errt)}
+.prezanton p{margin:0 0 18px 0;color:#2b4b62}
+
+.lajme h3{color:var(--blu-e-errt);margin-bottom:8px}
+.kartela{background:var(--bardh);border-radius:10px;padding:16px;border:1px solid #e6eef9;box-shadow:0 6px 18px rgba(11,99,183,0.06)}
+.kartela + .kartela{margin-top:14px}
+
+/* Departamentet */
+.departamente-lista{display:grid;grid-template-columns:1fr;gap:12px;margin-top:24px}
+.departament{background:var(--bardh);border-radius:8px;overflow:hidden;border:2px solid #e6eef9;box-shadow:0 2px 8px rgba(11,99,183,0.04);transition:all .28s}
+.departament:hover{border-color:#d0e0f0;box-shadow:0 4px 12px rgba(11,99,183,0.08)}
+.departament-titull{background:linear-gradient(90deg,rgba(11,99,183,0.06),rgba(15,79,176,0.04));padding:14px 16px;display:flex;align-items:center;gap:12px;border-bottom:2px solid #e6eef9}
+.departament-titull h3{margin:0;font-size:1.05rem;font-weight:700;color:var(--blu-e-errt);flex:1}
+.dep-ikon{font-size:1.4rem;display:inline-block}
+.departament-subdepts{padding:0;background:var(--bardh)}
+.departament-subdepts ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column}
+.departament-subdepts li{padding:12px 16px 12px 32px;color:var(--tekst);border-left:4px solid transparent;border-bottom:1px solid #f5f8fc;transition:all .18s;cursor:pointer;position:relative;font-size:0.95rem}
+.departament-subdepts li::before{content:"├─";position:absolute;left:12px;color:var(--blu-kryesor);opacity:0.4;font-weight:600}
+.departament-subdepts li:last-child{border-bottom:none}
+.departament-subdepts li:last-child::before{content:"└─"}
+.departament-subdepts li:hover{background:linear-gradient(90deg,rgba(11,99,183,0.04),transparent);border-left-color:var(--blu-kryesor);padding-left:34px}
+.departament-subdepts li:hover::before{opacity:1}
+
+.programet{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:14px}
+.program{background:linear-gradient(180deg,#fff,#fbfcff);padding:14px;border-radius:10px;border:1px solid #eef6ff}
+.program h4{margin:0 0 6px 0;color:var(--blu-e-errt)}
+
+.staf-mb{display:flex;gap:12px;align-items:center}
+.staf-mb img{width:64px;height:64px;border-radius:10px;object-fit:cover}
+
+/* Kemba */
+.kemba{background:linear-gradient(180deg,#f8fbff,#ffffff);padding:28px 20px;text-align:center;color:var(--blu-e-errt);border-top:1px solid #e6f0fb}
+
+/* Rregullime responsive */
+@media(max-width:900px){
+  .meny ul{flex-direction:column;background:transparent;padding-top:8px}
+  .krye{flex-direction:column;align-items:flex-start;gap:12px}
+  .pjesa{margin:12px auto}
+  .heroi{flex-direction:column;align-items:flex-start}
+  .heroi h1{font-size:1.6rem}
+}
+
+/* Ndihmëse për layout-e të tjera */
+.kolona{display:grid;grid-template-columns:1fr 340px;gap:22px}
+@media(max-width:900px){.kolona{grid-template-columns:1fr}}
+/* Notifikimi për aplikim të mbyllur */
+.noti-mbyllur{background:linear-gradient(180deg,#fff3cd,#ffe8ad);border-left:4px solid #ff9800;border-radius:8px;padding:16px;margin:20px 0;border:1px solid #ffc107;box-shadow:0 4px 12px rgba(255,152,0,0.1)}
+.noti-mbyllur strong{display:block;color:#ff9800;font-size:1.05rem;margin-bottom:8px}
+.noti-mbyllur p{margin:0;color:#5c4620;font-size:0.95rem}
+
+/* Stil i Formularit të Aplikimit */
+.forma-aplikimi{background:var(--bardh);border-radius:12px;padding:28px;border:1px solid #e6eef9;box-shadow:0 6px 18px rgba(11,99,183,0.06);margin:24px 0;opacity:0.7}
+.forma-aplikimi fieldset{border:none;padding:0;margin-bottom:24px;background:linear-gradient(180deg,rgba(15,79,176,0.02),rgba(15,79,176,0.01));padding:20px;border-radius:10px;border:1px solid #e6f0fb}
+.forma-aplikimi fieldset:last-of-type{margin-bottom:0}
+.forma-aplikimi legend{color:var(--blu-e-errt);font-weight:700;font-size:1.1rem;margin-bottom:16px;padding:0 8px}
+
+.fushja{margin-bottom:18px;display:flex;flex-direction:column}
+.fushja:last-child{margin-bottom:0}
+.fushja label{font-weight:600;color:var(--tekst);margin-bottom:6px;font-size:0.95rem}
+.fushja input[type="text"],
+.fushja input[type="email"],
+.fushja input[type="tel"],
+.fushja input[type="date"],
+.fushja input[type="number"],
+.fushja input[type="file"],
+.fushja select,
+.fushja textarea{
+  padding:10px 14px;
+  border:1px solid #d6e5f0;
+  border-radius:8px;
+  font-family:inherit;
+  font-size:1rem;
+  color:var(--tekst);
+  background:var(--bardh);
+  transition:border-color .28s,box-shadow .28s;
+}
+.fushja input:focus,
+.fushja select:focus,
+.fushja textarea:focus{
+  outline:none;
+  border-color:var(--blu-kryesor);
+  box-shadow:0 0 0 3px rgba(11,99,183,0.1);
+}
+.fushja input[type="file"]{
+  padding:12px;
+  cursor:pointer;
+}
+.fushja input[type="file"]::file-selector-button{
+  background:var(--blu-kryesor);
+  color:var(--bardh);
+  padding:8px 16px;
+  border:none;
+  border-radius:6px;
+  font-weight:600;
+  cursor:pointer;
+  margin-right:10px;
+  transition:background .28s;
+}
+.fushja input[type="file"]::file-selector-button:hover{
+  background:var(--blu-e-errt);
+}
+.fushja textarea{
+  resize:vertical;
+  min-height:120px;
+  font-family:Inter, Arial, sans-serif;
+}
+.radio-grupi{display:flex;gap:20px;margin-top:10px}
+.radio-grupi label{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin:0;
+  font-weight:400;
+  cursor:pointer;
+}
+.radio-grupi input[type="radio"]{
+  cursor:pointer;
+  width:18px;
+  height:18px;
+}
+.fushja input[type="checkbox"]{
+  width:18px;
+  height:18px;
+  cursor:pointer;
+  margin-right:8px;
+}
+
+/* Buttona e formularit */
+.buttona{display:flex;gap:12px;margin-top:28px;justify-content:center}
+.butoni-dergim,
+.butoni-reset{
+  padding:12px 28px;
+  border:none;
+  border-radius:8px;
+  font-weight:700;
+  font-size:1rem;
+  cursor:pointer;
+  transition:background .28s,transform .18s,box-shadow .28s;
+}
+.butoni-dergim{
+  background:var(--blu-kryesor);
+  color:var(--bardh);
+  box-shadow:0 4px 12px rgba(11,99,183,0.12);
+}
+.butoni-dergim:hover:not(:disabled){
+  background:var(--blu-e-errt);
+  transform:translateY(-2px);
+  box-shadow:0 8px 20px rgba(11,99,183,0.18);
+}
+.butoni-dergim:active:not(:disabled){
+  transform:translateY(0);
+}
+.butoni-dergim:disabled{
+  background:#b0b0b0;
+  color:#f0f0f0;
+  cursor:not-allowed;
+  opacity:0.6;
+  box-shadow:none;
+}
+.butoni-reset{
+  background:transparent;
+  color:var(--blu-kryesor);
+  border:2px solid var(--blu-kryesor);
+}
+.butoni-reset:hover{
+  background:rgba(11,99,183,0.06);
+  transform:translateY(-2px);
+}
+
+/* Sekcioni i afatimeve */
+.afatime{background:linear-gradient(180deg,#fef9f3,#fffbf8);border-radius:10px;padding:20px;border-left:4px solid var(--blu-kryesor);margin-top:28px}
+.afatime h3{color:var(--blu-e-errt);margin-top:0;margin-bottom:14px;font-size:1.1rem}
+.afatime ul{list-style:none;padding:0;margin:0}
+.afatime li{padding:8px 0;color:var(--tekst);border-bottom:1px solid rgba(11,99,183,0.08)}
+.afatime li:last-child{border-bottom:none}
+.afatime strong{color:var(--blu-e-errt)}
+
+
+/* Responsive për mobile */
+@media(max-width:900px){
+  .departamente-lista{grid-template-columns:1fr}
+  .forma-aplikimi{padding:18px;margin:18px 0}
+  .forma-aplikimi fieldset{padding:14px}
+  .buttona{flex-direction:column}
+  .butoni-dergim,
+  .butoni-reset{width:100%}
+}
